@@ -28,7 +28,10 @@ WORKDIR /app
 RUN apt-get update \
     && apt-get install -y --no-install-recommends fontconfig fonts-dejavu-core curl \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --system --uid 10001 --home /app flowiq
+    # the app's own user: no login, no home of its own, a high ID that cannot clash with the image's accounts
+    # (an ordinary account, not --system: system accounts must be below 1000, which is what the warning was about)
+    && groupadd --gid 10001 flowiq \
+    && useradd --uid 10001 --gid flowiq --no-create-home --home-dir /app --shell /usr/sbin/nologin --no-log-init flowiq
 
 COPY --from=build /app/extracted/dependencies/ ./
 COPY --from=build /app/extracted/spring-boot-loader/ ./
