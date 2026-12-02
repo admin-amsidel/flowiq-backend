@@ -1,0 +1,16 @@
+# Not sent to the Docker build: build output, local secrets, IDE files, admin tools
+target
+.git
+.idea
+.vscode
+.settings
+.classpath
+.project
+.factorypath
+*.iml
+*.log
+secrets.properties
+.env
+db-tools
+Dockerfile
+.dockerignore
